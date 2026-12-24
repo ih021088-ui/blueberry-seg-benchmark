@@ -13,7 +13,23 @@
 - 백본 5종: ResNet-50, Swin-Tiny, MiT-B2, PVTv2-B2, UniFormer-Small
 - 헤더 5종: FCN, FPN, Mask2Former, LightHam, CCASeg
 - 25개 조합을 5회 반복, IoU·Dice·정밀도·재현율과 대응표본 t-검정으로 비교
-- 논문의 결론: IoU·Dice·정밀도는 CCASeg + UniFormer-Small, 재현율은 LightHam + MiT-B2가 가장 높음
+
+## 결과
+
+논문 표 1의 값(%, 5회 반복 평균)입니다. `*`는 지표별 1위 모델과 유의한 차이(대응표본 t-검정, p<0.05)가 있다는 표시입니다.
+
+| 지표 | 1위 조합 | 값 |
+|---|---|---:|
+| IoU | CCASeg + UniFormer-Small | **90.75** |
+| Dice | CCASeg + UniFormer-Small | **95.30** |
+| 정밀도 | CCASeg + UniFormer-Small | **95.38** |
+| 재현율 | LightHam + MiT-B2 | **94.74** |
+
+오검출을 줄여야 하는 정량 분석에는 CCASeg + UniFormer-Small, 누락을 줄여야 하는 자동 수확에는 LightHam + MiT-B2가 알맞다는 설계 지침을 제시했습니다.
+
+![논문 표 1: 25개 조합의 성능](results/table1.png)
+
+같은 값을 `results/table1.csv`에 정리했습니다(`_sig`가 1이면 `*`).
 
 ## 이 저장소에 있는 설정
 
