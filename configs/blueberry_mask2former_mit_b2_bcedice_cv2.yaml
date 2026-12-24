@@ -1,0 +1,68 @@
+DEVICE          : cuda
+SAVE_DIR        : 'output/mask2former_mit_b2_bcedice_cv2'
+
+MODEL:
+  NAME          : Mask2Former
+  BACKBONE      : 'MiT-B2'
+  PRETRAINED    : '/data/project/2026winter/cih0210/weights/mit_b2.pth'
+
+DATASET:
+  NAME          : BlueberryDataset
+  ROOT          : '/data/project/2026winter/cih0210/dataset_6fold/cv2'
+  IGNORE_LABEL  : 255
+
+TRAIN:
+  IMAGE_SIZE    : [512, 512]
+  BATCH_SIZE    : 2
+  EPOCHS        : 100
+  AUGMENT       : true
+  AMP           : false
+  DDP           : false
+  ACCUM_ENABLE  : True
+  ACCUM_STEPS   : 4
+  EARLY_STOP:
+    ENABLE      : True
+    MONITOR     : val_loss
+    IOU_CLASS   : 1
+    PATIENCE    : 10
+    MIN_DELTA   : 0.0
+    CHECK_INTERVAL : 5
+    START_EPOCH : 0
+  TEST_DURING_TRAIN:
+    ENABLE      : False
+    INTERVAL    : 5
+
+LOSS:
+  NAME          : BCEDice
+  CLS_WEIGHTS   : false
+  POS_WEIGHT    : 1.0
+  BCE_WEIGHT    : 1.0
+  DICE_WEIGHT   : 1.0
+  SMOOTH        : 1.0e-6
+
+OPTIMIZER:
+  NAME          : adamw
+  LR            : 0.0001
+  WEIGHT_DECAY  : 0.01
+
+SCHEDULER:
+  NAME          : warmuppolylr
+  POWER         : 0.9
+  WARMUP        : 10
+  WARMUP_RATIO  : 0.1
+
+EVAL:
+  MODEL_PATH    : ''
+  IMAGE_SIZE    : [512, 512]
+  AUGMENT       : false
+  MSF:
+    ENABLE      : false
+    FLIP        : true
+    SCALES      : [0.5, 0.75, 1.0, 1.25, 1.5, 1.75]
+
+TEST:
+  MODEL_PATH    : '/data/project/2026winter/cih0210/semantic-segmentation/output/mask2former_mit_b2_bcedice_cv2/Mask2Former_MiT-B2_BlueberryDataset_best.pth'
+  FILE          : ''
+  IMAGE_SIZE    : [512, 512]
+  AUGMENT       : false
+  OVERLAY       : true
